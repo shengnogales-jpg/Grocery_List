@@ -13,16 +13,18 @@ class AppServiceProvider extends ServiceProvider
         //
     }
 
-    public function boot(): void
+   public function boot(): void
     {
-        // Keeps your password minimum length requirement
         Password::defaults(function () {
             return Password::min(6);
         });
 
-        // Forces all forms and links to use HTTPS when live on Railway
         if (config('app.env') === 'production') {
+            // This forces all generated routes, assets, and forms to use HTTPS
             URL::forceScheme('https');
+            
+            // This forces the absolute root URL to match your live domain exactly
+            URL::forceRootUrl(config('app.url'));
         }
     }
 }
